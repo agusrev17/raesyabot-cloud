@@ -1,0 +1,20 @@
+# Jalankan lewat ./start.sh (mengisi RAESYA_HOST_BASE otomatis).
+# PERINGATAN: container ini memegang Docker socket agar bisa mengontrol container bot.
+# Itu setara akses root ke host untuk siapa pun yang bisa mengakses dashboard. Karena itu port
+# hanya dipublikasikan ke 127.0.0.1. Container BOT tidak pernah mendapat socket.
+services:
+  raesyabot:
+    build: .
+    container_name: rbcloud-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RAESYA_PORT:-8000}:8000"
+    env_file: [.env]
+    environment:
+      RAESYA_IN_DOCKER: "true"
+      RAESYA_HOST_BASE: ${RAESYA_HOST_BASE:?jalankan lewat ./start.sh}
+    volumes:
+      - ./data:/srv/raesyabot/data
+      - ./uploads:/srv/raesyabot/uploads
+      - ./logs:/srv/raesyabot/logs
+      - /var/run/docker.sock:/var/run/docker.sock

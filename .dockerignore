@@ -1,0 +1,9 @@
+node_modules
+.venv
+data
+uploads
+logs
+.env
+frontend/dist
+__pycache__
+.git

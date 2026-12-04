@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+RUN useradd -u 10001 -M -s /usr/sbin/nologin bot
+ENV PYTHONPATH=/app/.deps PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 HOME=/tmp
+WORKDIR /app
+USER 10001
