@@ -7,8 +7,7 @@ Buat bot lewat BotFather, masukkan token, unggah ZIP source code, lalu bot berja
 - Semua data (database, token terenkripsi, file project) tersimpan lokal
 - Open-source, lisensi MIT
 
-> ![Screenshot dashboard](docs/screenshot-dashboard.png)
-> *(placeholder: tambahkan screenshot Anda di `docs/`)*
+> ![Screenshot dashboard](docs/screenshot-dashboard.jpg)
 
 ## Fitur
 
